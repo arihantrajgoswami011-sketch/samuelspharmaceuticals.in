@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samuels Pharmaceuticals - Professional pharmaceutical distributor specializing in tablets, capsules, and syrups.">
+  <title>Samuels Pharmaceuticals pvt ltd - Pharmaceutical Distributor</title>
+  <link rel="icon" type="image/png" href="./smuels logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e40af;
+      --secondary: #0369a1;
+      --accent: #0891b2;
+      --light: #f0f9ff;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-container {
+      /* full-width header (no max-width restriction) */
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      padding: 1rem 2rem;
+      padding-left: 260px; /* space for the left-edge logo */
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Logo aligned to the extreme left of the viewport */
+    .logo-edge {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: white;
+      z-index: 1101;
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.4px;
+    }
+
+    /* On smaller screens reduce left padding so header content isn't off-screen */
+    @media (max-width: 768px) {
+      .header-container { padding-left: 120px; }
+      .logo-edge { left: 8px; font-size: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .header-container { padding-left: 84px; }
+      .logo-edge { left: 6px; font-size: 0.95rem; padding: 8px 10px; }
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      /* Background image (SVG) with soft gradient fallback */
+      background: linear-gradient(135deg, rgba(30,64,175,0.9), rgba(3,105,161,0.8));
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+      background-image: url('assets/images/hero-pharma-bg-3840x2160.svg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,6,23,0.45), rgba(2,90,115,0.25));
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Stats Section */
+    .stats {
+      background: var(--light);
+      padding: 4rem 2rem;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--accent);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Section Heading */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      font-size: 1.1rem;
+      color: #64748b;
+    }
+
+    /* Products Section */
+    .products {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .product-category {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .product-category:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-8px);
+    }
+
+    .category-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .category-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-content {
+      padding: 2rem;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-item:last-child {
+      border-bottom: none;
+    }
+
+    .product-item::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: bold;
+      margin-right: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .product-item-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Features Section */
+    .features {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 5rem 2rem;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .features-title h2 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .feature-box:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Enquiry Form Section */
+    .enquiry {
+      padding: 5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-container {
+      background: var(--light);
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-submit {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Contact Section */
+    .contact {
+      background: var(--light);
+      padding: 5rem 2rem;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .contact-card p {
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .contact-card a:hover {
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .footer-section h4 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 1rem;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0.75rem;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .hero {
+        padding: 3rem 1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .form-container {
+        padding: 1.5rem;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <!-- Logo aligned to extreme left of viewport (outside centered container) -->
+    <a href="#" class="logo-edge"><img src="./smuels logo.png" alt="Samuels Pharmaceuticals Logo" style="height:34px; vertical-align:middle;"> <span>Samuels Pharmaceuticals pvt ltd</span></a>
+
+    <div class="header-container">
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#features">Why Us</a>
+        <a href="#enquiry">Enquiry</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-container">
+      <h1>Premium Pharmaceutical Distribution</h1>
+      <p>Quality medicines delivered to you with professionalism and reliability</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="document.getElementById('enquiry').scrollIntoView({behavior: 'smooth'})">Send Enquiry</button>
+        <a href="#contact" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats" id="stats">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Quality Products</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Professional Team</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Customer Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="section-title">
+      <h2>Our Product Categories</h2>
+      <p>Comprehensive range of quality pharmaceutical products</p>
+    </div>
+
+    <div class="category-grid">
+      <!-- Tablets -->
+      <div class="product-category">
+        <div class="category-header">
+          <div class="category-icon">🔷</div>
+          <h3>Tablets</h3>
+          <p>Precision formulated tablets</p>
+        </div>
+        <div class="category-content">
+          <div class="product-item">
+            <span class="product-item-name">SMUFEN P                  
+              (aceclofenac 100mg + paracetamol 325mg tab)
+            </span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUFEN MR</span>
+            <span class="product-item-description"></span>(aceclofenac 100mg +paracetamol 325mg + chlorzoxaxone 250mg)</span>
+         </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUFEN XP</span>
+            <span class="product-item-description">(aceclofenac 100mg + paracetamol 325mg + serrationpeptidase 15mg tab.)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUCORT 6</span>
+            <span class="product-item-description">(deflazacort 6mg tab.)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUXIM LB</span>
+            <span class="product-item-description">(cefixime + lactic acid bacillus dispersible tab.)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUKAST-L</span>
+            <span class="product-item-description">(montelukast 10mg + levocetirizine 5mg tab.)</span>
+          </div>
+          <span class="product-item">
+            <span class="product-item-name">SMUTOP D</span>
+            <span class="product-item-description">(pantoprazole 40mg + domperidone 10mg tab.)</span>
+          </div>
+      </div>
+      </div>
+
+
+      <!-- Capsules -->
+      <div class="product-category">
+        <div class="category-header">
+          <div class="category-icon">💊</div>
+          <h3>Capsules</h3>
+          <p>Advanced capsule formulations</p>
+        </div>
+        <div class="category-content">
+          <div class="product-item">
+            <span class="product-item-name">SMUTOP DSR</span>
+            <span class="product-item-description">(pantoprazole 40mg + domperidone 30mg cap.)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUTOP LS</span>
+            <span class="product-item-description">(pantoprazole 40mg + levosulpiride 75mg cap.)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">PUMACAL</span>
+            <span class="product-item-description">(calcium carbonate + vitamin D3 + magnesium + zinc cap.)</span>
+          </div> 
+        </div>
+      </div>  
+    
+
+      <!-- Syrups -->
+      <div class="product-category">
+        <div class="category-header">
+          <div class="category-icon">🥤</div>
+          <h3>Syrups</h3>
+          <p>Effective liquid formulations</p>
+        </div>
+        <div class="category-content">
+          <div class="product-item">
+            <span class="product-item-name">SMUVIT 100ml</span>
+            <span class="product-item-description">(multivitamin + multimineral + vitabin B complex + antioxidants & L-lysine syrup)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUCID-O</span>
+            <span class="product-item-description">(sucralfate 1mg + oxetacaine 20mg syrup)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUCID</span>
+            <span class="product-item-description">(megaldrate 400mg + simethicone 20mg syrup)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUKAST-L</span>
+            <span class="product-item-description">(montelukast 5mg + levocetirizineHCL 10mg syrup)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUZYME</span>
+            <span class="product-item-description">(fungal diastase + pepsin syrup)</span>
+          </div>
+          <div class="product-item">
+            <span class="product-item-name">SMUCORT-6</span>
+            <span class="product-item-description">(deflazacort 6mg syrup)</span>
+        </div>
+        <div class ="product-item">
+            <span class="product-item-name">PUMACAL</span>
+            <span class="product-item-description">(calcium + magnesium + zinc + vitamin D3 suspension syrup)</span>
+        </div>
+      </div>
+    </div>
+ </section>
+
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="features-container">
+      <div class="features-title">
+        <h2>Why Choose Samuels Pharmaceuticals?</h2>
+        <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">Trusted partner for pharmaceutical distribution</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">✓</div>
+          <h3>Quality Assured</h3>
+          <p>100% genuine and certified medicines from authorized manufacturers</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Timely and reliable delivery to your location with tracking</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">💰</div>
+          <h3>Competitive Pricing</h3>
+          <p>Best market rates with wholesale discounts available</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">👥</div>
+          <h3>Expert Support</h3>
+          <p>Professional team ready to assist with your pharmaceutical needs</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📋</div>
+          <h3>Complete Documentation</h3>
+          <p>All necessary licenses, certifications, and compliance documents</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure & Reliable</h3>
+          <p>Safe storage and handling of all pharmaceutical products</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry Section -->
+  <section class="enquiry" id="enquiry">
+    <div class="section-title">
+      <h2>Product Enquiry Form</h2>
+      <p>Get in touch with us for product information and orders</p>
+    </div>
+    <div class="form-container">
+      <form id="enquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name *</label>
+            <input type="text" id="company" name="company" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="product">Product Category *</label>
+          <select id="product" name="product" required>
+            <option value="">Select a category</option>
+            <option value="tablets">Tablets</option>
+            <option value="capsules">Capsules</option>
+            <option value="syrups">Syrups</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Quantity Required *</label>
+          <input type="text" id="quantity" name="quantity" placeholder="e.g., 100 strips, 50 boxes" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Details</label>
+          <textarea id="message" name="message" placeholder="Any specific requirements or product preferences..."></textarea>
+        </div>
+        <!-- Honeypot to catch bots -->
+        <input type="text" id="hp" name="hp" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit" class="form-submit">Submit Enquiry</button>
+        <div id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="section-title">
+        <h2>Contact Information</h2>
+        <p>Reach out to us through any of these channels</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h3>Phone</h3>
+          <p>Call us during business hours</p>
+          <a href="tel:+919525132191">+91-9525132191</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h3>Email</h3>
+          <p>Send us your enquiries</p>
+          <a href="mailto:samuelspharmaceuticals@gmail.com">samuelspharmaceuticals@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3>Address</h3>
+          <p>Visit us at our office</p>
+          <a href="#">105 DASHMES NAGAR, AMBALA, HARYANA,134003,INDIA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About Us</h4>
+          <p>Samuels Pharmaceuticals is a trusted pharmaceutical distributor with 8+ years of experience serving healthcare professionals and institutions.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Products</h4>
+          <a href="#products">Tablets</a>
+          <a href="#products">Capsules</a>
+          <a href="#products">Syrups</a>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#enquiry">Enquiry</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+          <h4>Business Hours</h4>
+          <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+          <p>Saturday: 9:00 AM - 2:00 PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2017 Samuels Pharmaceuticals Pvt Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <link rel="stylesheet" href="assets/css/enquiry.css">
+  <script src="assets/js/enquiry.js" defer></script>
+
+  <div class="whatsapp-fab">
+    <a id="whatsappButton" href="/backend/wa.php" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+</body>
+</html>

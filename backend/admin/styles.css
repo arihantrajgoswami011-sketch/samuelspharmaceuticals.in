@@ -1,0 +1,17 @@
+body { font-family: Arial, Helvetica, sans-serif; background:#f6f9fb; color:#0f172a; }
+.admin-wrap { max-width:1100px; margin:20px auto; background: white; padding:20px; border-radius:8px; box-shadow: 0 4px 18px rgba(2,6,23,0.08); }
+header { display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; }
+.actions a { margin-left:10px; text-decoration:none; color:#0369a1; }
+.filters { margin:15px 0; display:flex; gap:10px; }
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { border-bottom:1px solid #e6eef4; padding:10px; text-align:left; }
+.pagination { margin-top:10px; }
+.pagination a { padding:6px 10px; border:1px solid #e6eef4; margin-right:4px; text-decoration:none; }
+.pagination a.active { background:#0369a1; color:white; }
+.login-box { max-width:320px; margin:80px auto; background:white; padding:20px; border-radius:8px; box-shadow:0 6px 20px rgba(2,6,23,0.08); }
+.login-box h2 { margin:0 0 10px 0; }
+.login-box label { display:block; margin-bottom:8px; }
+.login-box input { width:100%; padding:8px; margin-top:4px; border:1px solid #e6eef4; }
+.login-box button { width:100%; padding:10px; background:#0369a1; color:white; border:none; border-radius:6px; }
+.error { background:#fee2e2; padding:8px; border:1px solid #fca5a5; color:#991b1b; margin-bottom:10px; border-radius:4px; }

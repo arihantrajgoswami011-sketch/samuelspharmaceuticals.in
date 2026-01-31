@@ -1,0 +1,26 @@
+/* Small styles for WhatsApp FAB and form feedback */
+.whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1001;
+}
+.whatsapp-fab a {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 50px;
+  box-shadow: 0 6px 18px rgba(37,211,102,0.25);
+  font-weight: 700;
+  text-decoration: none;
+}
+.whatsapp-fab a:hover { transform: translateY(-3px); }
+
+/* Small responsive tweak for the enquiry form submit button */
+.form-submit { min-height: 44px; }
+
+/* Form status */
+#formStatus { display:none; padding:10px; margin-top:12px; border-radius:6px; font-weight:600; }
+#formStatus.status.ok { background: #ecfdf5; color: #065f46; border: 1px solid #bbf7d0; }
+#formStatus.status.error { background: #fff1f2; color: #7f1d1d; border: 1px solid #fecaca; }
